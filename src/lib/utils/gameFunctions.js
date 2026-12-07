@@ -42,6 +42,7 @@ async function setCurrentQuestion(questionIndex) {
 
 		get(question).id = questionIndex;
 		get(question).answer = data.price;
+
 		// Remove size parameter to load image in highest resolution
 		get(question).images = data.photos?.map((photo) => {
 			const url = new URL(photo);

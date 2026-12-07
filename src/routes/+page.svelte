@@ -42,11 +42,11 @@
 	for car driving and racing enthusiasts. Looking for the best free car game with no download? Look no further.
 </h1>
 
-<!-- car model -->
+<!-- Car model -->
 <CarModel />
 
 <content class="flex w-full mt-5">
-	<!-- Bottom Area -->
+	<!-- Bottom area -->
 	<div class="flex justify-start p-8 mt-5 fixed items-center bottom-0 left-0 right-0 max-md:justify-center">
 		<div class="flex flex-col overflow-clip max-w-[calc(100%-0.25rem)] gap-3">
 			<div>
@@ -77,7 +77,7 @@
 						<span class="text-xl">Hard</span>
 					</Tab>
 				</div>
-				<!-- Play Button -->
+				<!-- Play button -->
 				<div class="z-20 relative">
 					<Button
 						buttonHeight="7rem"
@@ -119,7 +119,7 @@
 					</Button>
 				</div>
 			</div>
-			<!-- Autocards Button -->
+			<!-- Autocards button -->
 			<div>
 				<Button
 					color="var(--green-button)"

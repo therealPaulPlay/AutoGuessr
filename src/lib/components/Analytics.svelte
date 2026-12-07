@@ -1,6 +1,6 @@
 <script>
 	import { onMount } from "svelte";
-	import { page } from "$app/stores";
+	import { page } from "$app/state";
 	import { AlertCircle } from "lucide-svelte";
 	import Button from "./Button.svelte";
 	import { slide } from "svelte/transition";
@@ -32,8 +32,8 @@
 			gtag("js", new Date());
 			gtag("config", GA_ID, {
 				page_title: document.title,
-				page_path: $page.url.pathname,
-				cookie_domain: $page.url.hostname,
+				page_path: page.url.pathname,
+				cookie_domain: page.url.hostname,
 				cookie_flags: "SameSite=None; Secure",
 			});
 		} catch (error) {
@@ -50,17 +50,6 @@
 			analytics_storage: consentState,
 		});
 	}
-
-	function handleAccept() {
-		localStorage.setItem("cookieConsent", "true");
-		showBanner = false;
-		setConsent(true, true);
-	}
-
-	function handleDeny() {
-		localStorage.setItem("cookieConsent", "false");
-		showBanner = false;
-	}
 </script>
 
 <svelte:head>
@@ -74,14 +63,31 @@
 		transition:slide
 	>
 		<div class="flex flex-wrap gap-2 bg-tanLight p-2 rounded-md">
-			<span class="text-wrap"
-				>This website uses cookies according to its <a href="/legal" class="underline">privacy policy</a>.</span
-			>
+			<span class="text-wrap">
+				This website uses cookies according to its <a href="/legal" class="underline">privacy policy</a>.
+			</span>
 		</div>
 
 		<div class="flex flex-wrap gap-3">
-			<Button onclick={handleAccept} color="var(--green-button)" bgcolor="var(--green-button-dark)">Accept</Button>
-			<Button onclick={handleDeny}>Only essential</Button>
+			<Button
+				onclick={() => {
+					localStorage.setItem("cookieConsent", "true");
+					showBanner = false;
+					setConsent(true, true);
+				}}
+				color="var(--green-button)"
+				bgcolor="var(--green-button-dark)"
+			>
+				Accept
+			</Button>
+			<Button
+				onclick={() => {
+					localStorage.setItem("cookieConsent", "false");
+					showBanner = false;
+				}}
+			>
+				Only essential
+			</Button>
 		</div>
 	</div>
 {/if}
