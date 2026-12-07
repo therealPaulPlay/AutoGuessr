@@ -6,7 +6,7 @@
 	import { ExternalLink, Scan } from "lucide-svelte";
 	import { goto } from "$app/navigation";
 	import { gameVolume } from "$lib/stores/gameStore";
-	import { Howler } from "howler"; // Import Howler
+	import { Howler } from "howler";
 	import { music } from "$lib/stores/gameStore";
 
 	// Update volume in both Howler and localStorage
@@ -26,7 +26,7 @@
 	>
 		<div class="overflow-y-auto max-h-[50dvh] text-black">
 			<div class="h-4/6 w-full p-4 flex flex-col gap-5 max-h-4/6">
-				<!-- Volume Slider -->
+				<!-- Volume slider -->
 				<div class="flex items-center gap-10 justify-between">
 					<label for="volume-slider" class="text-base font-medium">Volume</label>
 					<div class="w-1/2">
@@ -42,7 +42,7 @@
 					</div>
 				</div>
 
-				<!-- Music Toggle -->
+				<!-- Music toggle -->
 				<div class="flex items-center gap-10 justify-between">
 					<label for="music" class="text-base font-medium">Music</label>
 					<div class="w-1/2 flex h-fit items-center">
@@ -50,7 +50,7 @@
 					</div>
 				</div>
 
-				<!-- Fullscreen Toggle -->
+				<!-- Fullscreen toggle -->
 				<div class="flex items-center gap-10 justify-between">
 					<label for="fullscreen" class="text-base font-medium">Fullscreen</label>
 					<div class="w-1/2 flex">
@@ -71,7 +71,7 @@
 						</Button>
 					</div>
 				</div>
-				<!-- Legal Information -->
+				<!-- Legal information -->
 				<div class="flex items-center gap-10 justify-between">
 					<label for="legal-info" class="text-base font-medium">Legal information</label>
 					<div class="w-1/2 flex">
@@ -79,8 +79,10 @@
 							onclick={() => {
 								goto("/legal");
 								settingsPopup.set(false);
-							}}>Read <ExternalLink size={20} strokeWidth={2.5} class="ml-1" /></Button
+							}}
 						>
+							Read <ExternalLink size={20} strokeWidth={2.5} class="ml-1" />
+						</Button>
 					</div>
 				</div>
 				<!-- Credits -->
@@ -91,8 +93,10 @@
 							onclick={() => {
 								settingsPopup.set(false);
 								creditsPopup.set(true);
-							}}>View <ExternalLink size={20} strokeWidth={2.5} class="ml-1" /></Button
+							}}
 						>
+							View <ExternalLink size={20} strokeWidth={2.5} class="ml-1" />
+						</Button>
 					</div>
 				</div>
 			</div>

@@ -82,7 +82,7 @@
 			});
 	}
 
-	// Handle Inputs ---------------------------------------------------------------------------------------
+	// Handle inputs ---------------------------------------------------------------------------------------
 
 	// Svelte action to collect element references
 	function collectRef(node, index) {
@@ -135,6 +135,7 @@
 </script>
 
 <svelte:window bind:innerWidth={windowWidth} bind:innerHeight={windowHeight} />
+
 {#if $multiplayerPopup}
 	<Popup
 		closeFunction={() => {

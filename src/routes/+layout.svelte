@@ -2,7 +2,7 @@
 	import "../app.css";
 	import Button from "$lib/components/Button.svelte";
 	import Popup from "$lib/components/Popup.svelte";
-	import { page } from "$app/stores";
+	import { page } from "$app/state";
 	import { goto } from "$app/navigation";
 	import { base } from "$app/paths";
 	import { settingsPopup, leavePopup, howToPlayPopup } from "$lib/stores/uiStore";
@@ -29,7 +29,7 @@
 	function HandleBackButton() {
 		const leavePopupUrls = ["/game"]; // URLs to have confirmation before leaving
 		new Howl({ src: ["/sounds/short_click.webm"] }).play();
-		if (leavePopupUrls.includes($page.url.pathname)) {
+		if (leavePopupUrls.includes(page.url.pathname)) {
 			$leavePopup = true;
 		} else {
 			if ($multiplayerFlag) leaveMultiplayerRoom();
@@ -37,7 +37,7 @@
 		}
 	}
 
-	// Sounds and Music
+	// Sounds and music
 	onMount(() => {
 		gameVolume.set(parseInt(localStorage.getItem("autoguessr_volume") || "75", 10));
 		Howler.volume($gameVolume / 100); // Apply the volume globally to Howler
@@ -50,7 +50,7 @@
 		});
 
 		$effect(() => {
-			$music && !$page.url.pathname.startsWith("/articles") ? backgroundMusic.play() : backgroundMusic.pause();
+			$music && !page.url.pathname.startsWith("/articles") ? backgroundMusic.play() : backgroundMusic.pause();
 			if (!$music) localStorage.setItem("autoguessr_music", "off");
 			if ($music) localStorage.removeItem("autoguessr_music");
 		});
@@ -69,7 +69,7 @@
 	});
 
 	onMount(() => {
-		if (!localStorage.getItem("hasVisited") && !$page.url.pathname.startsWith("/articles")) {
+		if (!localStorage.getItem("hasVisited") && !page.url.pathname.startsWith("/articles")) {
 			localStorage.setItem("hasVisited", "true");
 			$howToPlayPopup = true;
 		}
@@ -82,12 +82,12 @@
 </svelte:head>
 
 <nav
-	class="fixed left-0 right-0 flex flex-row justify-between p-4 items-center z-20 transition {$page.url.pathname !== '/'
+	class="fixed left-0 right-0 flex flex-row justify-between p-4 items-center z-20 transition {page.url.pathname !== '/'
 		? 'max-sm:bg-white'
 		: ''}"
 >
 	<div>
-		{#if $page.url.pathname != "/"}
+		{#if page.url.pathname != "/"}
 			<button class="w-10 h-10 transition active:scale-90" onclick={HandleBackButton}>
 				<img src="{base}/assets/svg/point_arrow.svg" alt="Back" />
 			</button>
@@ -149,7 +149,7 @@
 	{@render children?.()}
 </main>
 
-<!-- Universal Popups -->
+<!-- Universal popups -->
 <SettingsPopup />
 <LeavePopup />
 <HowToPlayPopup />

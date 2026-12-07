@@ -15,6 +15,7 @@
 	import { Howl } from "howler";
 	import { multiplayerFlag, peer } from "$lib/stores/multiplayerStore";
 	import { updatePlayerInGame } from "$lib/utils/multiplayer";
+
 	gsap.registerPlugin(Flip);
 
 	let cardInfo = $state();
@@ -135,7 +136,6 @@
 	<title>Draw a Card</title>
 </svelte:head>
 
-<!-- window size -->
 <svelte:window
 	bind:innerWidth={windowWidth}
 	onresize={() => {
@@ -306,7 +306,7 @@
 
 <style>
 	.scroll-container {
-		scrollbar-width: none; /* Hide scrollbar for Firefox */
+		scrollbar-width: none;
 	}
 
 	.flip-it {
@@ -338,7 +338,6 @@
 		-webkit-mask-composite: intersect;
 	}
 
-	/* make rays larger for phone screen */
 	@media (max-width: 768px) {
 		.rays {
 			scale: 2.5;
